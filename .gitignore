@@ -219,3 +219,9 @@ __marimo__/
 
 # Zip Files
 *.zip
+
+# PDF Files
+*.pdf
+
+# CSV Files
+*.csv
