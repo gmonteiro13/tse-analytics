@@ -1,7 +1,8 @@
-from pathlib import Path
 
+import http
 import requests
 from tqdm import tqdm
+from pathlib import Path
 
 DATA_PATH = Path(__file__).resolve().parent / "data"
 
@@ -14,7 +15,7 @@ class DownloadTSE:
         year_path.mkdir(parents=True, exist_ok=True)
 
         response = requests.get(url)
-        if response.status_code == 200:
+        if response.status_code == http.HTTPStatus.OK:
             file_path = year_path / filename
             file_path.write_bytes(response.content)
             print(f"Download do arquivo {filename} concluído com sucesso em {file_path}.")
